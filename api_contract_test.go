@@ -844,3 +844,28 @@ func TestGetContractAffiliateTradeList(t *testing.T) {
 		PrintResponse(ac)
 	}
 }
+
+// POST https://api-cloud-v2.bitmart.com/contract/private/close-all-position
+func TestPostContractCloseAllPosition(t *testing.T) {
+	c := NewTestFuturesClient()
+	ac, err := c.PostContractCloseAllPosition(1, map[string]interface{}{
+		"symbol":        "BTCUSDT",
+		"position_side": "long",
+	})
+	if err != nil {
+		log.Panic(err)
+	} else {
+		PrintResponse(ac)
+	}
+}
+
+// POST https://api-cloud-v2.bitmart.com/contract/private/account/v1/transfer
+func TestPostContractAccountTransfer(t *testing.T) {
+	c := NewTestFuturesClient()
+	ac, err := c.PostContractAccountTransfer("USDT", "10", "fund_to_contract")
+	if err != nil {
+		log.Panic(err)
+	} else {
+		PrintResponse(ac)
+	}
+}

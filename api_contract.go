@@ -636,6 +636,30 @@ func (cloudClient *CloudClient) GetContractAffiliateRebateList(currency string, 
 	return cloudClient.requestWithParams(GET, API_CONTRACT_AFFILIATE_REBATE_LIST_URL, params, KEYED)
 }
 
+// PostContractCloseAllPosition close-all-position /** Close All Positions (SIGNED)
+// Parameters:
+// - contractType: Contract type -1(USDT-FUTURES) -2(COIN-FUTURES)
+// - Options.symbol: Symbol of the contract(like BTCUSDT); close all positions of all symbols if omitted
+// - Options.position_side: Position side -long -short; close all sides if omitted
+func (cloudClient *CloudClient) PostContractCloseAllPosition(contractType int, options ...map[string]interface{}) (*CloudResponse, error) {
+	params := CreateParams(options...)
+	params["contractType"] = contractType
+	return cloudClient.requestWithParams(POST, API_CONTRACT_CLOSE_ALL_POSITION_URL, params, SIGNED)
+}
+
+// PostContractAccountTransfer account/v1/transfer /** Funding Account Transfer (SIGNED)
+// Parameters:
+// - currency: Currency (e.g. USDT)
+// - amount: Transfer amount
+// - transferType: Transfer direction -fund_to_contract -contract_to_fund
+func (cloudClient *CloudClient) PostContractAccountTransfer(currency string, amount string, transferType string) (*CloudResponse, error) {
+	params := NewParams()
+	params["currency"] = currency
+	params["amount"] = amount
+	params["type"] = transferType
+	return cloudClient.requestWithParams(POST, API_CONTRACT_ACCOUNT_TRANSFER_URL, params, SIGNED)
+}
+
 // GetContractAffiliateTradeList trade-list /** Get Affiliate Trade List (KEYED)
 // Parameters:
 // - userId: Query user ID
