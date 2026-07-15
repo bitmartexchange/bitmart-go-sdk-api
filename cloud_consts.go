@@ -48,7 +48,7 @@ const (
 	CONTENT_TYPE = "Content-Type"
 	ACCEPT       = "Accept"
 	USER_AGENT   = "User-Agent"
-	VERSION      = "bitmart-go-sdk-api/1.7.0"
+	VERSION      = "bitmart-go-sdk-api/1.8.0"
 
 	APPLICATION_JSON      = "application/json"
 	APPLICATION_JSON_UTF8 = "application/json; charset=UTF-8"
@@ -216,6 +216,16 @@ const (
 	API_FINANCE_AUTO_SAVING_STATUS_URL             = "/newearn/cloud/v1/saving/subscribe/batch"
 	API_FINANCE_FLEXIBLE_AUTO_SUBSCRIBE_TOGGLE_URL = "/newearn/cloud/v1/saving/subscribe/operate"
 	API_FINANCE_FLEXIBLE_AUTO_SUBSCRIBE_STATUS_URL = "/newearn/cloud/v1/saving/subscribe/status"
+
+	// v1.8.0 New APIs
+	// Funding Account Endpoints: https://developer.bitmart.com/spot
+	API_ACCOUNT_GET_DEPOSIT_ACCOUNT_URL = "/account/v1/get-deposit-account"
+	API_ACCOUNT_SET_DEPOSIT_ACCOUNT_URL = "/account/v1/set-deposit-account"
+	API_ACCOUNT_TRANSFER_URL            = "/account/v1/transfer"
+	API_UAPI_KEY_ACCOUNT_INFO_URL       = "/uapi-key/v1/account/info"
+	// Futures Trading Endpoints: https://developer.bitmart.com/futures
+	API_CONTRACT_CLOSE_ALL_POSITION_URL = "/contract/private/close-all-position"
+	API_CONTRACT_ACCOUNT_TRANSFER_URL   = "/contract/private/account/v1/transfer"
 	// Futures Affiliate (Broker): https://developer.bitmart.com/futures
 	API_CONTRACT_AFFILIATE_REBATE_LIST_URL             = "/contract/private/affiliate/rebate-list"
 	API_CONTRACT_AFFILIATE_TRADE_LIST_URL              = "/contract/private/affiliate/trade-list"

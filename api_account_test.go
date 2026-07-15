@@ -213,3 +213,47 @@ func TestGetAccountWithdrawAddressList(t *testing.T) {
 		PrintResponse(ac)
 	}
 }
+
+// GET https://api-cloud.bitmart.com/account/v1/get-deposit-account
+func TestGetAccountDepositAccount(t *testing.T) {
+	c := NewTestClient()
+	ac, err := c.GetAccountDepositAccount()
+	if err != nil {
+		log.Panic(err)
+	} else {
+		PrintResponse(ac)
+	}
+}
+
+// POST https://api-cloud.bitmart.com/account/v1/set-deposit-account
+func TestPostAccountSetDepositAccount(t *testing.T) {
+	c := NewTestClient()
+	ac, err := c.PostAccountSetDepositAccount("SPOT")
+	if err != nil {
+		log.Panic(err)
+	} else {
+		PrintResponse(ac)
+	}
+}
+
+// POST https://api-cloud.bitmart.com/account/v1/transfer
+func TestPostAccountTransfer(t *testing.T) {
+	c := NewTestClient()
+	ac, err := c.PostAccountTransfer("USDT", "10", "spot_to_fund")
+	if err != nil {
+		log.Panic(err)
+	} else {
+		PrintResponse(ac)
+	}
+}
+
+// GET https://api-cloud.bitmart.com/uapi-key/v1/account/info
+func TestGetUApiKeyAccountInfo(t *testing.T) {
+	c := NewTestClient()
+	ac, err := c.GetUApiKeyAccountInfo()
+	if err != nil {
+		log.Panic(err)
+	} else {
+		PrintResponse(ac)
+	}
+}

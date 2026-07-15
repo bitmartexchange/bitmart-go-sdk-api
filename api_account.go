@@ -42,6 +42,8 @@ type WithdrawApply struct {
 	Type     int    `json:"type"`     // Account type 1=CID 2=Email 3=Phone
 	Value    string `json:"value"`    // Account
 	AreaCode string `json:"areaCode"` // Phone area code, required when account type is phone, e.g.: 61
+
+	SourceAccount string `json:"sourceAccount"` // Withdraw source account -SPOT -FUND (optional; default: fetch balance from spot then fund)
 }
 
 // PostAccountWithdrawApply /** Withdraw (SIGNED)
@@ -67,8 +69,45 @@ func (cloudClient *CloudClient) PostAccountWithdrawApply(apply WithdrawApply) (*
 	if apply.AreaCode != "" {
 		params["areaCode"] = apply.AreaCode
 	}
+	if apply.SourceAccount != "" {
+		params["sourceAccount"] = apply.SourceAccount
+	}
 
 	return cloudClient.requestWithParams(POST, API_ACCOUNT_WITHDRAW_APPLY_URL, params, SIGNED)
+}
+
+// GetAccountDepositAccount get-deposit-account /** Get Default Deposit Account (KEYED)
+// No request parameters.
+func (cloudClient *CloudClient) GetAccountDepositAccount() (*CloudResponse, error) {
+	return cloudClient.requestWithoutParams(GET, API_ACCOUNT_GET_DEPOSIT_ACCOUNT_URL, KEYED)
+}
+
+// PostAccountSetDepositAccount set-deposit-account /** Set Deposit Account (SIGNED)
+// Parameters:
+// - accountType: Deposit account type -SPOT -CONTRACT -FUND
+func (cloudClient *CloudClient) PostAccountSetDepositAccount(accountType string) (*CloudResponse, error) {
+	params := NewParams()
+	params["account_type"] = accountType
+	return cloudClient.requestWithParams(POST, API_ACCOUNT_SET_DEPOSIT_ACCOUNT_URL, params, SIGNED)
+}
+
+// PostAccountTransfer transfer /** Funding Account Transfer (SIGNED)
+// Parameters:
+// - currency: Currency (e.g. USDT)
+// - amount: Transfer amount
+// - transferType: Transfer direction -spot_to_fund -fund_to_spot
+func (cloudClient *CloudClient) PostAccountTransfer(currency string, amount string, transferType string) (*CloudResponse, error) {
+	params := NewParams()
+	params["currency"] = currency
+	params["amount"] = amount
+	params["type"] = transferType
+	return cloudClient.requestWithParams(POST, API_ACCOUNT_TRANSFER_URL, params, SIGNED)
+}
+
+// GetUApiKeyAccountInfo account/info /** Get Account Info (KEYED)
+// No request parameters.
+func (cloudClient *CloudClient) GetUApiKeyAccountInfo() (*CloudResponse, error) {
+	return cloudClient.requestWithoutParams(GET, API_UAPI_KEY_ACCOUNT_INFO_URL, KEYED)
 }
 
 // GetDepositWithdrawHistory /** Get Deposit And Withdraw History (KEYED)
